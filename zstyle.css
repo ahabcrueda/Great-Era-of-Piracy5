@@ -1,0 +1,134 @@
+@import url('https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap');
+:root{--ink:#eef4f3;--muted:#a8b9bb;--panel:rgba(5,17,27,.88);--panel2:rgba(7,23,34,.96);--line:rgba(195,220,224,.23);--gold:#c9a66b;--gold2:#f0d79e;--sea:#0b3545;--red:#da6d63;--green:#78b9a0;--shadow:0 14px 42px rgba(0,0,0,.32)}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#061b2b;color:var(--ink);font-family:'Noto Sans KR',sans-serif}button,select,input{font:inherit}button{cursor:pointer}#gameRoot{position:relative;width:100%;height:100%;overflow:hidden;background:linear-gradient(#7fabb5,#1b5369 55%,#092838)}#sceneHost{position:absolute;inset:0}#sceneHost canvas{display:block;width:100%;height:100%}.hud-panel{background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:12px}.glass-panel{padding:15px 16px}#topBar{position:absolute;top:14px;left:14px;right:14px;min-height:70px;display:flex;align-items:center;justify-content:space-between;padding:10px 16px;gap:20px}.brand-block{display:flex;align-items:center;gap:11px;min-width:210px}.brand-mark{width:40px;height:40px;border:1px solid rgba(213,177,110,.55);border-radius:50%;display:grid;place-items:center;color:var(--gold2);font-size:22px;background:rgba(213,177,110,.1)}.brand-title{font-family:'Gowun Batang',serif;font-size:19px;font-weight:700;letter-spacing:.04em}.brand-subtitle{color:var(--muted);font-size:10px;letter-spacing:.12em;margin-top:1px}.top-objective{display:flex;flex-direction:column;gap:3px;flex:1;text-align:center}.eyebrow{font-size:9px;letter-spacing:.18em;color:var(--gold);font-weight:700}.top-objective strong{font-size:13px;font-weight:600}.top-actions{display:flex;gap:8px}.ui-button{border:1px solid var(--line);border-radius:7px;padding:9px 13px;background:rgba(255,255,255,.055);color:var(--ink);font-size:12px;font-weight:700;transition:.18s}.ui-button:hover{border-color:rgba(213,177,110,.7);background:rgba(213,177,110,.13);transform:translateY(-1px)}.ui-button.primary{background:linear-gradient(135deg,#c59d59,#e1c17f);border-color:#e1c17f;color:#15212a}.ui-button.primary:hover{background:#efd49a}.ui-button.large{padding:13px 25px;font-size:14px;min-width:175px}.ui-button.secondary{color:#dce7e5}kbd{font-family:inherit;font-size:9px;border:1px solid rgba(220,238,235,.3);border-radius:4px;padding:2px 5px;color:#dce9e7;background:rgba(255,255,255,.07)}#shipPanel{position:absolute;top:100px;left:14px;width:248px}.panel-heading,.ship-name-line,.meter-row{display:flex;align-items:center;justify-content:space-between}.panel-heading{font-size:11px;color:#d9e4e0;font-weight:700;margin-bottom:10px}.tag{font-size:9px;color:#e5c887;border:1px solid rgba(213,177,110,.35);background:rgba(213,177,110,.12);padding:3px 7px;border-radius:20px}.danger-tag{color:#ed9b91;border-color:rgba(218,109,99,.35);background:rgba(218,109,99,.12)}.ship-name-line{margin-bottom:12px}.ship-name-line strong{font-family:'Gowun Batang',serif;font-size:18px}.ship-name-line span{font-size:10px;color:var(--muted)}.meter-row{font-size:10px;color:#b9c8c7;margin:7px 0 5px}.meter-row span:last-child{color:#e5ece9;font-variant-numeric:tabular-nums}.meter{height:5px;border-radius:8px;background:rgba(255,255,255,.1);overflow:hidden}.meter-fill{height:100%;width:100%;border-radius:8px;transition:width .2s}.hull-fill{background:linear-gradient(90deg,#9caa81,#d0c88a)}.ammo-fill{background:linear-gradient(90deg,#b88750,#e3c17c)}.crew-fill{background:linear-gradient(90deg,#5d9c91,#96c5b3)}.enemy-fill{background:linear-gradient(90deg,#973f43,#e17b6a)}.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:13px;padding-top:11px;border-top:1px solid var(--line)}.stat-grid div{display:flex;flex-direction:column;gap:2px}.stat-grid small{font-size:9px;color:var(--muted)}.stat-grid b{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}.navigator-summary{border-top:1px solid var(--line);margin-top:12px;padding-top:9px}.navigator-summary div{font-size:11px;margin-top:4px;color:#e5d4ad;line-height:1.5}#enemyPanel{position:absolute;top:100px;right:250px;width:245px;padding:13px 15px}.enemy-note{font-size:10px;color:#b6c7c8;line-height:1.5;margin-top:10px;min-height:30px}.map-panel{position:absolute;top:100px;right:14px;width:220px;padding:9px}.map-heading{display:flex;justify-content:space-between;font-size:10px;font-weight:700;color:#dce6e1;margin:0 2px 7px}.map-heading span:last-child{color:var(--muted);font-weight:500}#miniMap{display:block;width:100%;height:auto;border-radius:7px;background:#102f3c}.skill-bar{position:absolute;left:50%;bottom:63px;transform:translateX(-50%);width:min(900px,calc(100% - 30px));min-width:350px;padding:10px 13px 12px}.skill-bar-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:10px;font-weight:700}.skill-bar-title small{color:var(--gold2);font-size:10px}.skill-buttons{display:flex;gap:7px;justify-content:center;flex-wrap:wrap}.skill-button{width:85px;min-height:57px;border:1px solid rgba(213,177,110,.3);border-radius:7px;background:linear-gradient(180deg,rgba(214,178,109,.13),rgba(255,255,255,.035));color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}.skill-button:hover:not(:disabled){border-color:var(--gold);background:rgba(213,177,110,.2)}.skill-button:disabled{opacity:.36;cursor:not-allowed}.skill-button .skill-key{font-size:9px;color:var(--gold2);font-weight:800}.skill-button .skill-name{font-size:10px;font-weight:700}.skill-button .skill-desc{font-size:8px;color:var(--muted);white-space:nowrap;max-width:78px;overflow:hidden;text-overflow:ellipsis}.bottom-hints{position:absolute;left:50%;bottom:13px;transform:translateX(-50%);display:flex;align-items:center;gap:13px;padding:8px 12px;white-space:nowrap}.bottom-hints span{font-size:9px;color:#d3dfdc;display:flex;align-items:center;gap:4px}.crosshair{position:absolute;left:50%;top:51%;width:23px;height:23px;transform:translate(-50%,-50%);opacity:.48;pointer-events:none}.crosshair span,.crosshair i{position:absolute;background:#fff}.crosshair span{width:1px;height:23px;left:11px}.crosshair i{width:23px;height:1px;top:11px}.toast{position:absolute;top:93px;left:50%;transform:translate(-50%,-10px);padding:10px 18px;border:1px solid rgba(213,177,110,.4);border-radius:7px;background:rgba(7,19,29,.9);font-size:12px;color:#f2dba6;opacity:0;pointer-events:none;transition:.25s;z-index:8}.toast.show{opacity:1;transform:translate(-50%,0)}.overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(2,11,18,.78);backdrop-filter:blur(9px);z-index:10;padding:20px}.hidden{display:none!important}.prep-modal,.map-modal{width:min(1120px,96vw);max-height:94vh;overflow:auto;background:linear-gradient(145deg,rgba(16,37,48,.98),rgba(6,18,28,.98));border:1px solid rgba(213,177,110,.3);border-radius:15px;box-shadow:0 25px 90px rgba(0,0,0,.52);padding:24px}.prep-header{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:18px}.prep-header h1,.modal-heading h2{font-family:'Gowun Batang',serif;font-size:25px;margin:4px 0}.prep-header p{margin:5px 0 0;color:var(--muted);font-size:11px}.gold-badge{border:1px solid rgba(213,177,110,.35);border-radius:7px;padding:8px 12px;font-size:10px;color:#dfd1b0;background:rgba(213,177,110,.08)}.gold-badge strong{color:var(--gold2);font-size:14px;margin-left:8px}.prep-grid{display:grid;grid-template-columns:1fr 1.12fr;gap:25px}.prep-column{min-width:0}.section-title{display:flex;gap:10px;align-items:flex-start;margin-bottom:14px}.section-title>span{font-family:'Gowun Batang',serif;font-size:20px;color:var(--gold);line-height:1}.section-title h2{font-size:14px;margin:0 0 3px}.section-title p{font-size:10px;color:var(--muted);margin:0}.field-label{display:flex;justify-content:space-between;font-size:10px;font-weight:700;color:#e2e9e4;margin:10px 0 6px}.field-label strong{color:var(--gold2);font-variant-numeric:tabular-nums}.select-input{width:100%;padding:10px 11px;border-radius:7px;border:1px solid var(--line);background:#102b3a;color:var(--ink);outline:none}.select-input option{background:#102b3a}.ship-preview-card{display:grid;grid-template-columns:38% 1fr;gap:10px;padding:10px;background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:8px;margin-top:11px}.ship-preview-art{min-height:133px;border-radius:6px;background:radial-gradient(ellipse at 50% 80%,rgba(91,147,155,.42),transparent 65%),linear-gradient(145deg,#102f40,#0b1c2a);display:flex;flex-direction:column;align-items:center;justify-content:center}.ship-silhouette{font-size:60px;filter:drop-shadow(0 7px 5px rgba(0,0,0,.5));color:#d0bc8e}.ship-preview-caption{font-size:8px;color:#b6c7c8;text-align:center;padding:0 7px}.ship-stats-list{display:grid;grid-template-columns:1fr 1fr;gap:5px 9px;align-content:center}.ship-stat{display:flex;justify-content:space-between;gap:5px;border-bottom:1px solid rgba(255,255,255,.055);padding:4px 0;font-size:9px}.ship-stat span{color:var(--muted)}.ship-stat b{font-size:10px;color:#e8e5d6}.cargo-label{margin-top:15px}.cargo-label strong{font-size:10px}input[type=range]{width:100%;accent-color:#d4b06d;margin:6px 0}.range-foot{display:flex;justify-content:space-between;color:#8ea6a8;font-size:8px}.cargo-speed-note{margin-top:8px;color:#dfc68d;font-size:10px;background:rgba(213,177,110,.07);padding:8px;border-radius:5px}.navigator-slots{display:grid;gap:8px}.navigator-slot{display:grid;grid-template-columns:96px 1fr;gap:9px;align-items:center;padding:8px;background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:7px}.slot-label{font-size:9px;color:var(--gold2);font-weight:800}.slot-label small{display:block;color:var(--muted);font-weight:500;margin-top:3px}.slot-info{font-size:8px;color:#9fb4b4;margin-top:5px;line-height:1.45}.slot-info strong{color:#e4d4ad}.navigator-slot .select-input{padding:7px 8px;font-size:10px}.key-layout-note{font-size:9px;color:var(--gold2);margin:8px 0 12px;padding:7px 9px;border-left:2px solid var(--gold);background:rgba(213,177,110,.06)}.navigator-roster-heading{display:flex;justify-content:space-between;font-size:10px;margin:7px 0}.navigator-roster-heading span{color:var(--muted)}.navigator-roster{height:145px;overflow:auto;border:1px solid var(--line);border-radius:7px;padding:6px;display:grid;grid-template-columns:1fr 1fr;gap:5px}.roster-item{display:flex;flex-direction:column;text-align:left;border:1px solid rgba(255,255,255,.07);border-radius:5px;padding:6px 7px;background:rgba(255,255,255,.025);color:var(--ink)}.roster-item.active{border-color:rgba(213,177,110,.65);background:rgba(213,177,110,.1)}.roster-item strong{font-size:9px}.roster-item small{font-size:8px;color:var(--muted);margin-top:2px}.prep-footer{border-top:1px solid var(--line);padding-top:16px;margin-top:18px;display:flex;justify-content:space-between;align-items:center;gap:15px}.prep-tip{display:flex;flex-direction:column;gap:3px}.prep-tip strong{font-size:10px;color:var(--gold2)}.prep-tip span{font-size:9px;color:var(--muted)}.map-modal{width:min(960px,96vw)}.modal-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.modal-heading h2{font-size:22px}.close-button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink)}#largeMap{width:100%;height:auto;background:#102f3c;border-radius:8px}.map-legend{display:flex;gap:20px;margin-top:12px;font-size:10px;color:var(--muted)}.map-legend span{display:flex;align-items:center;gap:6px}.legend-dot{display:inline-block;width:8px;height:8px;border-radius:50%}.player-dot{background:#f2d58c}.enemy-dot{background:#e16c65}.fort-dot{background:#7fc5ae}
+@media(max-width:900px){#enemyPanel{right:14px;top:100px;width:205px}#shipPanel{width:220px}.map-panel{top:330px}.bottom-hints{max-width:calc(100% - 20px);overflow:auto;left:10px;right:10px;transform:none;justify-content:flex-start}.prep-grid{grid-template-columns:1fr}.prep-modal{max-height:96vh}.navigator-roster{height:120px}}
+@media(max-width:620px){#topBar{left:7px;right:7px;top:7px;padding:8px;gap:8px}.brand-block{min-width:0}.brand-subtitle,.top-objective{display:none}.brand-title{font-size:16px}.top-actions .ui-button{padding:7px 8px;font-size:10px}#shipPanel{top:84px;left:7px;width:178px;padding:10px}#enemyPanel{top:84px;right:7px;width:172px;padding:10px}.stat-grid{gap:5px}.stat-grid b{font-size:11px}.ship-name-line strong{font-size:15px}.map-panel{top:auto;right:7px;bottom:142px;width:145px}.skill-bar{bottom:57px;min-width:0;width:calc(100% - 18px);padding:8px}.skill-button{width:75px;min-height:49px}.bottom-hints{bottom:7px}.prep-modal,.map-modal{padding:15px}.prep-header h1{font-size:20px}.prep-footer{align-items:flex-end}.prep-tip span{max-width:190px;line-height:1.5}.navigator-slot{grid-template-columns:78px 1fr}.navigator-roster{grid-template-columns:1fr 1fr}.ship-preview-card{grid-template-columns:32% 1fr}.ship-preview-art{min-height:115px}.ship-silhouette{font-size:46px}}
+
+
+/* v0.2.0: 준비 화면 닫힘 상태를 hidden 속성과 클래스 모두에서 보장 */
+#prepOverlay[hidden], #mapOverlay[hidden] { display: none !important; }
+.unlock-panel{margin-top:11px;padding:10px;border:1px solid rgba(213,177,110,.24);border-radius:8px;background:rgba(213,177,110,.055)}
+.unlock-main-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.unlock-copy{display:flex;flex-direction:column;gap:4px;min-width:0}
+.unlock-copy strong{font-size:10px;color:#f0ddb0}
+.unlock-copy small{font-size:9px;line-height:1.45;color:#aebfba}
+.unlock-next-button{white-space:nowrap;flex-shrink:0;padding:8px 10px;font-size:9px}
+.unlock-next-button:disabled{opacity:.45;cursor:not-allowed}
+.unlock-next-button.complete{background:rgba(98,145,119,.16);border-color:rgba(98,145,119,.35);color:#bed9bf}
+.special-unlock-heading{margin-top:10px;padding-top:9px;border-top:1px solid rgba(255,255,255,.07);font-size:9px;font-weight:800;color:#d9c79e}
+.special-unlocks{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:7px}
+.special-unlock-row{display:flex;align-items:center;justify-content:space-between;gap:7px;padding:7px;border:1px solid rgba(255,255,255,.07);border-radius:6px;background:rgba(0,0,0,.12);min-width:0}
+.special-unlock-copy{display:flex;flex-direction:column;gap:3px;min-width:0}
+.special-unlock-copy strong{font-size:9px;color:#e8e2cf}
+.special-unlock-copy small{font-size:8px;line-height:1.35;color:#9eb0ae}
+.unlock-special-button{padding:6px 8px;font-size:8px;white-space:nowrap;flex-shrink:0}
+.unlock-special-button:disabled{opacity:.42;cursor:not-allowed}
+@media(max-width:620px){.unlock-main-row{align-items:flex-start;flex-direction:column}.unlock-next-button{width:100%}.special-unlocks{grid-template-columns:1fr}}
+
+
+/* v0.3.0: 실제 함선 모형을 보여주는 3D 선택 미리보기 */
+.ship-preview-art{position:relative;overflow:hidden;min-height:150px;background:radial-gradient(ellipse at 50% 80%,rgba(79,145,154,.38),transparent 68%),linear-gradient(150deg,#173b4a,#081c29)}
+.ship-preview-model{width:100%;height:126px;min-height:126px;position:relative;touch-action:pan-y;cursor:grab}
+.ship-preview-model:active{cursor:grabbing}
+.ship-preview-model canvas{display:block;width:100%!important;height:100%!important}
+.ship-preview-caption{position:relative;z-index:1;padding:3px 7px 5px;background:rgba(5,16,23,.36)}
+
+
+/* v0.4.0: 전술 해상 HUD와 기관 전령 */
+.navigation-hud{position:absolute;left:14px;bottom:16px;z-index:5;display:flex;align-items:center;gap:13px;padding:10px 13px;min-width:310px;background:linear-gradient(145deg,rgba(7,22,33,.88),rgba(11,39,52,.78));border-color:rgba(190,213,214,.20);border-radius:5px;box-shadow:0 8px 28px rgba(0,0,0,.35)}
+.nav-readout{display:flex;flex-direction:column;gap:4px;min-width:135px}
+.nav-readout.compact{min-width:55px}
+.nav-readout small{font-size:8px;letter-spacing:.16em;color:#91b2b8;font-weight:800}
+.nav-readout strong{font-size:13px;color:#f0e7ce;font-variant-numeric:tabular-nums}
+.throttle-steps{display:flex;gap:3px;margin-top:2px}
+.throttle-steps span{min-width:20px;padding:4px 4px;text-align:center;font-size:8px;color:#91a9aa;border:1px solid rgba(188,211,209,.16);background:rgba(255,255,255,.035)}
+.throttle-steps span:first-child{min-width:22px}
+.throttle-steps span:last-child{min-width:37px}
+.throttle-steps span.active{color:#12232c;background:#d4bd87;border-color:#e2ce9e;font-weight:900;box-shadow:0 0 12px rgba(221,195,137,.2)}
+.nav-divider{height:33px;width:1px;background:rgba(190,213,214,.18)}
+#bottomHints{left:auto;right:14px;bottom:16px;transform:none;max-width:calc(100% - 355px);gap:9px;padding:9px 10px;border-radius:5px;background:rgba(7,22,33,.76)}
+#bottomHints span{font-size:8px;color:#bed0ce}
+#bottomHints kbd{font-size:8px}
+.crosshair{width:48px;height:48px;top:50%;opacity:.68;border:1px solid rgba(235,242,230,.7);border-radius:50%;box-shadow:0 0 0 9px rgba(255,255,255,.035),0 0 18px rgba(0,0,0,.28)}
+.crosshair span{height:66px;left:23px;top:-10px;background:rgba(237,244,238,.72)}
+.crosshair i{width:66px;left:-10px;top:23px;background:rgba(237,244,238,.72)}
+.crosshair:before,.crosshair:after{content:"";position:absolute;background:#e9f2e8;opacity:.75}
+.crosshair:before{width:4px;height:4px;left:21px;top:21px;border-radius:50%}
+.crosshair:after{width:12px;height:1px;left:18px;top:23px}
+#sceneHost canvas{cursor:crosshair}
+@media(max-width:1000px){#bottomHints{display:none}.navigation-hud{left:12px;bottom:12px}}
+@media(max-width:620px){.navigation-hud{left:7px;bottom:7px;min-width:0;gap:7px;padding:7px 8px;max-width:calc(100% - 14px)}.nav-readout{min-width:112px}.nav-readout.compact{min-width:42px}.nav-readout small{font-size:7px}.nav-readout strong{font-size:10px}.throttle-steps span{min-width:16px;padding:3px;font-size:7px}.throttle-steps span:first-child{min-width:20px}.throttle-steps span:last-child{min-width:31px}.nav-divider{height:27px}.crosshair{width:34px;height:34px}.crosshair span{height:48px;left:16px;top:-8px}.crosshair i{width:48px;left:-8px;top:16px}.crosshair:before{left:14px;top:14px}.crosshair:after{left:12px;top:16px}}
+
+
+/* v0.5.0: 함포 화각 HUD와 복합 항해사 스킬 정보 */
+.gun-status{margin-top:10px;padding:9px 10px;border:1px solid rgba(215,183,123,.22);border-radius:6px;background:rgba(7,20,28,.42)}
+.gun-status>div{display:flex;justify-content:space-between;gap:8px;font-size:10px;color:#c9d6d0}
+.gun-status strong{color:#f0d59d;font-variant-numeric:tabular-nums}
+.gun-status small{display:block;margin-top:4px;color:#a8c0bf;font-size:9px;line-height:1.4}
+.enemy-debuff-text{margin-top:8px;padding:5px 7px;border-left:2px solid #c47d64;background:rgba(160,77,61,.10);color:#efb6a2;font-size:9px;line-height:1.4;min-height:12px}
+.prep-skill-section{margin-top:12px;padding:10px;border:1px solid rgba(213,177,110,.22);border-radius:8px;background:rgba(0,0,0,.13)}
+.prep-skill-section-title{font-size:10px;font-weight:800;color:#e3d2a9;margin-bottom:8px}
+.navigator-skill-preview{display:grid;gap:8px;max-height:330px;overflow:auto;padding-right:3px}
+.prep-nav-skill-card{padding:8px;border:1px solid rgba(255,255,255,.08);border-radius:6px;background:rgba(255,255,255,.025)}
+.prep-nav-skill-head{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:6px}
+.prep-nav-skill-head strong{font-size:10px;color:#f0dfb8}
+.prep-nav-skill-head span{font-size:9px;color:#9fb6b4}
+.prep-skill-item{display:grid;grid-template-columns:115px 1fr;gap:8px;padding:6px 0;border-top:1px solid rgba(255,255,255,.055)}
+.prep-skill-item-title{display:flex;align-items:flex-start;gap:6px}
+.prep-skill-item-title kbd{min-width:19px;padding:2px 4px;text-align:center;color:#1a2830;background:#d4bd87;border-radius:3px;font-size:9px;font-weight:900}
+.prep-skill-item-title strong{font-size:9px;color:#e4e8df;line-height:1.45}
+.prep-effect-list{margin:0;padding-left:15px;color:#aebfba;font-size:8px;line-height:1.55}
+.prep-passive-effects{display:flex;flex-direction:column;gap:3px;margin-top:6px;padding:6px 7px;background:rgba(213,177,110,.06);border-radius:4px}
+.prep-passive-effects strong{font-size:8px;color:#e3ca91}
+.prep-passive-effects small{font-size:8px;color:#bdc6b9}
+@media(max-width:620px){.prep-skill-item{grid-template-columns:100px 1fr}.navigator-skill-preview{max-height:280px}.gun-status{padding:7px}.gun-status>div{font-size:9px}}
+
+.cannon-rule-note{display:flex;flex-direction:column;gap:4px;margin-top:9px;padding:9px 10px;border-left:2px solid #c5a46c;background:rgba(213,177,110,.055);border-radius:0 6px 6px 0}
+.cannon-rule-note strong{font-size:9px;color:#e8d09c}
+.cannon-rule-note span{font-size:8px;line-height:1.55;color:#aebfba}
+
+/* v0.6.0: per-skill cooldown label */
+.prep-skill-item-title .prep-skill-cooldown{margin-left:auto;color:#c6b58e;font-size:.68rem;font-weight:600;white-space:nowrap;}
+
+/* v0.7.0 cinematic naval HUD finish */
+.hud-panel{border-radius:8px;border-color:rgba(202,222,226,.22);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.brand-mark{background:linear-gradient(145deg,#d6b77f,#80613e);color:#14232b;box-shadow:0 2px 12px rgba(0,0,0,.28)}
+.ui-button{border-radius:5px;letter-spacing:.025em}
+.meter{background:rgba(160,190,197,.13);border-radius:2px}
+.meter-fill{border-radius:2px}
+.tag{border-radius:3px;letter-spacing:.04em}
+#sceneHost canvas{filter:saturate(1.06) contrast(1.035)}
+
+
+/* v0.8.0 · cinematic age-of-sail presentation */
+#gameRoot::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;background:radial-gradient(ellipse at 50% 45%,transparent 48%,rgba(2,10,18,.22) 100%),linear-gradient(180deg,rgba(5,16,23,.16),transparent 25%,transparent 74%,rgba(3,13,21,.2)};}
+#topBar,.hud-panel{z-index:4;border:1px solid rgba(219,190,135,.30);background:linear-gradient(145deg,rgba(9,23,34,.88),rgba(7,18,28,.76));box-shadow:0 12px 32px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,244,216,.08);backdrop-filter:blur(9px) saturate(1.15);}
+#topBar{border-radius:5px;padding:10px 17px;min-height:68px;background:linear-gradient(100deg,rgba(8,22,33,.94),rgba(12,39,52,.78),rgba(8,22,33,.92));}
+.brand-mark{border-radius:50%;border:1px solid rgba(232,205,150,.72);box-shadow:0 0 0 3px rgba(213,177,110,.08),0 3px 15px rgba(0,0,0,.34);}
+.brand-title{text-shadow:0 2px 9px rgba(0,0,0,.8);letter-spacing:.08em;}
+.top-objective strong{font-family:'Gowun Batang',serif;color:#f4e7c9;text-shadow:0 2px 8px #06131e;}
+#shipPanel,#enemyPanel,.fort-panel{border-radius:5px;border-color:rgba(219,190,135,.36);background:linear-gradient(150deg,rgba(6,19,29,.92),rgba(10,35,47,.82));}
+#shipPanel{border-left:2px solid rgba(207,177,119,.85)}
+#enemyPanel{border-right:2px solid rgba(187,101,89,.85)}
+.panel-heading{letter-spacing:.08em;text-transform:uppercase;color:#e9e2cf}
+.ship-name-line strong{font-size:19px;text-shadow:0 2px 10px rgba(0,0,0,.5)}
+.meter{height:6px;background:rgba(205,223,221,.14);box-shadow:inset 0 1px 2px rgba(0,0,0,.5)}
+.hull-fill{background:linear-gradient(90deg,#678e75,#c9d39b)}
+.ammo-fill{background:linear-gradient(90deg,#8e653d,#e6c786)}
+.crew-fill{background:linear-gradient(90deg,#467c79,#9dcbb6)}
+.fort-panel{position:absolute;right:250px;top:340px;width:245px;padding:13px 15px;border-left:2px solid #c9ad75;}
+.fort-fill{background:linear-gradient(90deg,#8b744c,#e3c98a)}
+.fort-note{margin-top:9px;min-height:36px;color:#c0cfcb;font-size:9px;line-height:1.55}
+.fort-trade-button{width:100%;margin-top:9px;padding:9px 10px;font-size:10px}
+.fort-trade-button:disabled{opacity:.48;cursor:not-allowed;filter:saturate(.55)}
+#miniMapPanel{border-radius:5px;border-color:rgba(219,190,135,.4);background:linear-gradient(145deg,rgba(5,20,31,.92),rgba(11,42,53,.86));}
+#skillBar{border:1px solid rgba(219,190,135,.35);border-radius:7px;background:linear-gradient(180deg,rgba(9,23,33,.86),rgba(4,14,22,.94));box-shadow:0 10px 32px rgba(0,0,0,.38),inset 0 1px rgba(255,255,255,.06);}
+.skill-button{border-color:rgba(221,190,130,.38);background:linear-gradient(145deg,rgba(187,145,79,.18),rgba(7,23,32,.82));box-shadow:inset 0 1px rgba(255,255,255,.06),0 3px 8px rgba(0,0,0,.2)}
+.skill-button .skill-key{color:#f1d99f}
+.navigation-hud{border-color:rgba(219,190,135,.38);background:linear-gradient(145deg,rgba(7,22,33,.92),rgba(10,35,47,.83));}
+.bottom-hints{background:rgba(6,18,28,.8);border:1px solid rgba(219,190,135,.22);border-radius:4px;}
+.ship-preview-art{background:radial-gradient(ellipse at 50% 75%,rgba(159,194,190,.28),transparent 66%),linear-gradient(150deg,#51646a,#142d3b 65%,#081824);}
+.ship-preview-model{height:150px;min-height:150px}
+.ship-preview-model canvas{filter:saturate(1.12) contrast(1.06)}
+@media(max-width:900px){.fort-panel{right:14px;top:555px;width:205px}}
+@media(max-width:620px){.fort-panel{top:auto;right:7px;bottom:290px;width:172px;padding:9px}.fort-note{font-size:8px;min-height:30px}.fort-trade-button{padding:7px;font-size:9px}#enemyPanel{top:84px;right:7px}}

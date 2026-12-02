@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="사실적인 파도와 범선 해전을 구현한 해상 전투 게임" />
+  <title>대항해시대: 해적의 바다</title>
+  <link rel="stylesheet" href="./zstyle.css?v=0.8.0" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+      }
+    }
+  </script>
+  <script type="module" src="./zmain.js?v=0.8.0"></script>
+</head>
+<body>
+  <div id="gameRoot">
+    <div id="sceneHost" aria-label="사실적인 바다 파도와 범선 해전 화면"></div>
+
+    <div id="topBar" class="hud-panel">
+      <div class="brand-block">
+        <div class="brand-mark">⚓</div>
+        <div>
+          <div class="brand-title">해적의 바다</div>
+          <div class="brand-subtitle">대항해 · 함선 전투 프로토타입</div>
+        </div>
+      </div>
+      <div class="top-objective">
+        <span class="eyebrow">현재 목표</span>
+        <strong id="objectiveText">교역요새에 도착해 화물 납품으로 교역권을 확보하라</strong>
+      </div>
+      <div class="top-actions">
+        <button type="button" id="prepButton" class="ui-button secondary">준비 화면</button>
+        <button type="button" id="mapButton" class="ui-button secondary">지도 <kbd>M</kbd></button>
+      </div>
+    </div>
+
+    <section id="shipPanel" class="hud-panel glass-panel">
+      <div class="panel-heading"><span>아군 함선</span><span id="shipClassTag" class="tag">갤리온</span></div>
+      <div class="ship-name-line"><strong id="activeShipName">갤리온</strong><span id="shipSpeed">속도 0</span></div>
+      <div class="meter-row"><span>내구도</span><span id="hullText">1000 / 1000</span></div>
+      <div class="meter"><div id="hullMeter" class="meter-fill hull-fill"></div></div>
+      <div class="meter-row"><span>화약</span><span id="ammoText">30 / 30</span></div>
+      <div class="meter"><div id="ammoMeter" class="meter-fill ammo-fill"></div></div>
+      <div class="meter-row"><span>선원</span><span id="crewText">45 / 45</span></div>
+      <div class="meter"><div id="crewMeter" class="meter-fill crew-fill"></div></div>
+      <div class="gun-status"><div><span>발사 가능 포문</span><strong id="readyCannons">0 / 0문</strong></div><small id="gunArcText">적 함선과의 각도를 확인하는 중</small></div>
+      <div class="stat-grid">
+        <div><small>장갑</small><b id="armorValue">40</b></div>
+        <div><small>대함 화력</small><b id="shipDamageValue">90</b></div>
+        <div><small>대인 화력</small><b id="crewDamageValue">65</b></div>
+        <div><small>적재 화물</small><b id="cargoValue">750 t</b></div>
+      </div>
+      <div class="navigator-summary">
+        <span class="eyebrow">승선 항해사</span>
+        <div id="navigatorNames">이순신</div>
+      </div>
+    </section>
+
+    <section id="enemyPanel" class="hud-panel glass-panel">
+      <div class="panel-heading"><span>적 함선</span><span class="tag danger-tag" id="enemyStatus">교전 중</span></div>
+      <div class="ship-name-line"><strong id="enemyName">해적 프리깃</strong><span id="enemyRange">거리 0 m</span></div>
+      <div class="meter-row"><span>내구도</span><span id="enemyHullText">700 / 700</span></div>
+      <div class="meter"><div id="enemyHullMeter" class="meter-fill enemy-fill"></div></div>
+      <div class="enemy-debuff-text" id="enemyDebuffText">적 디버프 없음</div>
+      <div class="enemy-note" id="combatLog">적 함선이 포격 거리에 접근했다.</div>
+    </section>
+
+
+    <section id="fortPanel" class="hud-panel glass-panel fort-panel hidden">
+      <div class="panel-heading"><span>교역요새</span><span class="tag" id="fortStatus">접근 중</span></div>
+      <div class="ship-name-line"><strong id="fortName">해안 교역요새</strong><span id="fortDistance">거리 0 m</span></div>
+      <div class="meter-row"><span>교역권 확보</span><span id="fortTradeText">0 / 300 t</span></div>
+      <div class="meter"><div id="fortTradeMeter" class="meter-fill fort-fill"></div></div>
+      <div id="fortNote" class="fort-note">교역요새까지 항해하라.</div>
+      <button type="button" id="fortTradeButton" class="ui-button primary fort-trade-button" disabled>요새에 접근하라</button>
+    </section>
+
+    <div id="miniMapPanel" class="hud-panel map-panel">
+      <div class="map-heading"><span>항해 지도</span><span>Tab</span></div>
+      <canvas id="miniMap" width="220" height="150"></canvas>
+    </div>
+
+    <div id="mapOverlay" class="overlay hidden">
+      <div class="map-modal">
+        <div class="modal-heading"><div><span class="eyebrow">항해 정보</span><h2>대항해 지도</h2></div><button type="button" id="closeMap" class="close-button">✕</button></div>
+        <canvas id="largeMap" width="900" height="560"></canvas>
+        <div class="map-legend"><span><i class="legend-dot player-dot"></i>플레이어</span><span><i class="legend-dot enemy-dot"></i>적 함선</span><span><i class="legend-dot fort-dot"></i>교역요새</span></div>
+      </div>
+    </div>
+
+    <div id="prepOverlay" class="overlay">
+      <div class="prep-modal">
+        <div class="prep-header">
+          <div>
+            <span class="eyebrow">출항 전 준비</span>
+            <h1>함선과 항해사를 선택하라</h1>
+            <p>함선은 순서대로 한 번 해금하면 영구 보유한다. 출항할 때마다 다시 구매할 필요가 없다.</p>
+          </div>
+          <div class="gold-badge">금화 <strong id="goldAmount">2,500</strong></div>
+        </div>
+
+        <div class="prep-grid">
+          <div class="prep-column ship-column">
+            <div class="section-title"><span>01</span><div><h2>함선 선택</h2><p>함선의 크기와 능력치가 항해와 전투에 영향을 준다.</p></div></div>
+            <label class="field-label" for="shipSelect">현재 보유한 함선</label>
+            <select id="shipSelect" class="select-input"></select>
+            <div class="unlock-panel">
+              <div class="unlock-main-row">
+                <div class="unlock-copy">
+                  <strong id="unlockProgressText">기본 함선 1 / 10종 해금</strong>
+                  <small id="unlockNextText">다음 함선을 순서대로 해금한다.</small>
+                </div>
+                <button type="button" id="unlockNextButton" class="ui-button primary unlock-next-button">영구 해금</button>
+              </div>
+              <div class="special-unlock-heading">한국 특수 함선</div>
+              <div id="specialUnlocks" class="special-unlocks"></div>
+            </div>
+            <div class="ship-preview-card">
+              <div class="ship-preview-art"><div id="shipPreview3D" class="ship-preview-model" aria-label="선택한 함선의 3D 미리보기"></div><div class="ship-preview-caption" id="previewCaption">선택한 함선의 3D 모형</div></div>
+              <div class="ship-stats-list" id="shipStatsList"></div>
+            </div>
+            <div class="field-label cargo-label">화물 적재량 <strong id="cargoAmountLabel">750 / 1,000 t</strong></div>
+            <input id="cargoRange" type="range" min="0" max="1000" step="10" value="750" />
+            <div class="range-foot"><span>가벼움 · 빠른 항해</span><span>무거움 · 높은 수익</span></div>
+            <div class="cargo-speed-note" id="cargoSpeedNote">적재 상태에 따른 항해속도 계산</div>
+            <div class="cannon-rule-note"><strong>함포 사격 규칙</strong><span>좌현·우현에는 다수의 포문, 선수·선미에는 소수의 포문이 배치된다. 적 함선이 각 포문의 화각에 들어온 경우에만 해당 대포가 발사되며, 포탄 한 발마다 화약 1개를 소모한다.</span></div>
+          </div>
+
+          <div class="prep-column navigator-column">
+            <div class="section-title"><span>02</span><div><h2>항해사 배치</h2><p>항해사는 액티브 스킬 3개와 패시브 1개를 가진다.</p></div></div>
+            <div id="navigatorSlots" class="navigator-slots"></div>
+            <div class="prep-skill-section"><div class="prep-skill-section-title">선택 항해사의 액티브 / 패시브 스킬</div><div id="navigatorSkillPreview" class="navigator-skill-preview"></div></div>
+            <div id="keyLayoutNote" class="key-layout-note">일반 함선: J / K / L · 신의 하수인: I/O/P · J/K/L · B/N/M · 지도는 Shift+M 또는 지도 버튼</div>
+            <div class="navigator-roster-heading"><strong>항해사 명부</strong><span>총 30명</span></div>
+            <div id="navigatorRoster" class="navigator-roster"></div>
+          </div>
+        </div>
+        <div class="prep-footer">
+          <div class="prep-tip"><strong>항해 조작</strong><span>W 가속 단계 · S 감속 단계 · A 좌현 · D 우현 · Shift 줌 시점 · 우클릭 드래그 자유 시점</span></div>
+          <button type="button" id="startButton" class="ui-button primary large">출항하기 <span>→</span></button>
+        </div>
+      </div>
+    </div>
+
+    <div id="skillBar" class="skill-bar hud-panel">
+      <div class="skill-bar-title"><span>항해사 명령</span><small id="skillCaptainLabel">이순신</small></div>
+      <div id="skillButtons" class="skill-buttons"></div>
+    </div>
+
+    <div id="navigationHud" class="navigation-hud hud-panel">
+      <div class="nav-readout">
+        <small>ENGINE TELEGRAPH</small>
+        <strong id="throttleName">정지</strong>
+        <div id="throttleSteps" class="throttle-steps">
+          <span data-notch="-2">R</span><span data-notch="-1">½R</span><span data-notch="0" class="active">STOP</span><span data-notch="1">¼</span><span data-notch="2">½</span><span data-notch="3">¾</span><span data-notch="4">FULL</span>
+        </div>
+      </div>
+      <div class="nav-divider"></div>
+      <div class="nav-readout compact">
+        <small>RUDDER</small><strong id="rudderName">중앙</strong>
+      </div>
+      <div class="nav-divider"></div>
+      <div class="nav-readout compact">
+        <small>HEADING</small><strong id="headingValue">000°</strong>
+      </div>
+    </div>
+
+    <div id="bottomHints" class="bottom-hints hud-panel">
+      <span><kbd>W</kbd> 가속 단계</span><span><kbd>S</kbd> 감속 단계</span><span><kbd>A</kbd> 좌현</span><span><kbd>D</kbd> 우현</span><span><kbd>Shift</kbd> 줌 조준 시점</span><span><kbd>우클릭 드래그</kbd> 자유 시점</span><span><kbd>Space</kbd> 화각 내 포문 일제 사격</span><span><kbd>휠</kbd> 카메라 거리</span><span><kbd>Tab</kbd> 미니맵</span><span><kbd>M</kbd> 전체 지도</span>
+    </div>
+
+    <div id="toast" class="toast" role="status"></div>
+    <div id="crosshair" class="crosshair"><span></span><i></i></div>
+  </div>
+</body>
+</html>
